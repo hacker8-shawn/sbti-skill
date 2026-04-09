@@ -1,0 +1,7 @@
+interface:
+  display_name: "SBTI 玩梗机"
+  short_description: "测荒诞人格、判聊天气质、顺手生成能发的社媒玩梗文案"
+  default_prompt: "Use $sbti-meme to turn my answers or chat logs into a satirical SBTI result and a post-ready caption."
+
+policy:
+  allow_implicit_invocation: true

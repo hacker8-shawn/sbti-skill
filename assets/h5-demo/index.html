@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SBTI 玩梗测试机</title>
+  <meta name="description" content="一个荒诞幽默、反鸡汤风格的 SBTI 玩梗测试页。">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="noise"></div>
+  <main class="shell">
+    <section class="hero card reveal">
+      <div class="eyebrow">SBTI MEME LAB</div>
+      <h1>不是心理测量，是荒诞工伤学。</h1>
+      <p class="hero-copy">
+        这个页面只做一件事：把你的聊天气质、打工姿态和社交毛病，压成一个适合截图发出去的四字母梗人格。
+      </p>
+      <div class="hero-badges">
+        <span>自嘲友好</span>
+        <span>仅供娱乐</span>
+        <span>可复制文案</span>
+      </div>
+    </section>
+
+    <section class="workspace reveal">
+      <div class="panel input-panel card">
+        <div class="panel-head">
+          <div>
+            <div class="eyebrow">PLAYGROUND</div>
+            <h2>选一个玩法</h2>
+          </div>
+          <button id="sample-button" class="ghost-button" type="button">填一份示例</button>
+        </div>
+
+        <div class="mode-switch" role="tablist" aria-label="玩法模式">
+          <button id="quiz-tab" class="mode-button active" type="button" aria-selected="true">快问快答</button>
+          <button id="chat-tab" class="mode-button" type="button" aria-selected="false">聊天判型</button>
+        </div>
+
+        <div id="quiz-mode" class="mode-panel active">
+          <div id="quiz-questions" class="question-list"></div>
+        </div>
+
+        <div id="chat-mode" class="mode-panel">
+          <label class="field-label" for="chat-input">把聊天记录、自我描述、观察笔记丢进来</label>
+          <textarea
+            id="chat-input"
+            class="chat-input"
+            placeholder="例如：群里有人又开始说空话，我表面礼貌回复收到，实际上已经静音了。能拖就拖，真到要兜底的时候还是会自己补完。被反复改需求会烦，但通常先维持体面，回头再写小作文复盘。"
+          ></textarea>
+          <p class="field-tip">适合贴聊天记录、职场吐槽、暧昧对话或你对某个人的行为总结。</p>
+        </div>
+
+        <div class="toolbar">
+          <div class="subject-wrap">
+            <label for="subject-input">结果对象</label>
+            <input id="subject-input" type="text" value="你" maxlength="12">
+          </div>
+          <div class="button-row">
+            <button id="generate-button" class="primary-button" type="button">生成结果</button>
+            <button id="reset-button" class="ghost-button" type="button">重置</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel output-panel card reveal">
+        <div class="panel-head result-head">
+          <div>
+            <div class="eyebrow">RESULT CARD</div>
+            <h2>你的荒诞人格卡</h2>
+          </div>
+          <span id="result-status" class="status-pill">等待生成</span>
+        </div>
+
+        <div id="result-card" class="result-card empty">
+          <div class="type-code">SBTI</div>
+          <div class="type-alias">礼貌摆烂隐身型</div>
+          <p class="one-liner">表面没事，心里早下班了。</p>
+          <p class="result-placeholder">选一个玩法，点一下“生成结果”，这里会出现你的结果卡和可复制文案。</p>
+        </div>
+
+        <div class="result-grid">
+          <section class="mini-card">
+            <h3>特征</h3>
+            <ul id="traits-list" class="clean-list">
+              <li>先稳住场面，再偷偷内耗</li>
+              <li>会主动降能耗，能不卷就不卷</li>
+              <li>先保体面，给彼此留个台阶</li>
+            </ul>
+          </section>
+          <section class="mini-card">
+            <h3>触发点</h3>
+            <p id="trigger-text">模糊需求、临下班加活、消息轰炸。</p>
+            <h3>缓冲动作</h3>
+            <p id="cooldown-text">先把事实写成两句，控制在三句内输出。</p>
+          </section>
+        </div>
+
+        <section class="mini-card evidence-card">
+          <h3>判型线索</h3>
+          <ul id="evidence-list" class="clean-list">
+            <li>等待素材中。</li>
+          </ul>
+        </section>
+
+        <section class="mini-card copy-card">
+          <div class="copy-head">
+            <h3>社媒文案</h3>
+            <span class="note">一键复制，直接发。</span>
+          </div>
+          <div class="copy-buttons">
+            <button data-channel="xiaohongshu" class="copy-button" type="button">复制小红书</button>
+            <button data-channel="weibo" class="copy-button" type="button">复制微博</button>
+            <button data-channel="douyin" class="copy-button" type="button">复制抖音</button>
+          </div>
+          <textarea id="copy-output" class="copy-output" readonly></textarea>
+        </section>
+      </div>
+    </section>
+
+    <section class="footer-note reveal">
+      <p>仅供娱乐，不是心理诊断。这个页面适合玩梗、做内容原型、做 Skill 资产，不适合代替真实心理评估。</p>
+    </section>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>
